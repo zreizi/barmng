@@ -1243,16 +1243,17 @@
       const role = document.getElementById('role').value;
       const consent = document.getElementById('consent').checked;
 
-      if (!name) return showFormError('Укажите, пожалуйста, имя.');
+            if (!name) return showFormError('Укажите, пожалуйста, имя.');
       if (!contact) return showFormError('Укажите телефон или Telegram.');
 
-const isTelegram = /^@[a-zA-Z0-9_]{5,32}$/.test(contact);
-const digitsOnly = contact.replace(/\D/g, '');
-const isPhone = /^[\d\s()+-]+$/.test(contact) && digitsOnly.length >= 10 && digitsOnly.length <= 15;
+      const isTelegram = /^@[a-zA-Z0-9_]{5,32}$/.test(contact);
+      const digitsOnly = contact.replace(/\D/g, '');
+      const isPhone = /^[\d\s()+-]+$/.test(contact) && digitsOnly.length >= 10 && digitsOnly.length <= 15;
 
-if (!isTelegram && !isPhone) {
-  return showFormError('Укажите корректный телефон (от 10 цифр) или Telegram (@username).');
-}
+      if (!isTelegram && !isPhone) {
+        return showFormError('Укажите корректный телефон (от 10 цифр) или Telegram (@username).');
+      }
+
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return showFormError('Проверьте корректность Email.');
       }
