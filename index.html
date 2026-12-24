@@ -583,8 +583,9 @@
           «Меня зовут Александр Рощупкин. 20 лет я ищу особые смыслы и решаю сложные задачи спартанским способом: минимальными усилиями получать максимальный результат. BarMNG — это место, где собраны такие же практики».
         </p>
         <div class="mt-5 inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-lg">
-          <img src="alero.jpg.png" alt="AleRo global.ru" class="h-9 w-auto object-contain" onerror="this.style.display='none';">
-        </div>
+  <img src="alero.jpg.png" alt="AleRo global.ru" class="h-9 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+  <span style="display:none" class="font-heading text-sm font-extrabold text-c-black">AleRo global.ru</span>
+</div>
         <div class="mt-6 flex flex-wrap gap-2">
           <span class="rounded-full border border-c-red/30 bg-c-red/10 px-3 py-1.5 text-[11px] font-semibold text-red-300 sm:text-xs">Мама, не горюй</span>
           <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-c-ivory/70 sm:text-xs">Спартанский подход</span>
@@ -1288,10 +1289,11 @@
     });
   }
 
-  if (resetForm) {
+    if (resetForm) {
     resetForm.addEventListener('click', () => {
       leadForm.reset();
       lastTestRole = '';
+      if (testResult) testResult.classList.add('hidden');
       formMsg.classList.add('hidden');
       successBox.classList.add('hidden');
       leadForm.classList.remove('hidden');
