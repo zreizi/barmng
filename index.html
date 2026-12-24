@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F172A">
 <title>BAR MNG — Бирюзовая Академия России</title>
-<meta name="description" content="BAR MNG — закрытое деловое пространство без пафоса и сложных иерархий. Место, где сильные идеи превращаются в живой результат. Запуск 03.02.2027, Липецк.">
+<meta name="description" content="BAR MNG — закрытое деловое пространство без пафоса и сложных иерархий. Место, где сильные идеи превращаются в живой результат. 48 шагов от красных арбузов до бирюзовых городов. Запуск 03.02.2027, Липецк.">
 <meta property="og:title" content="BAR MNG — Бирюзовая Академия России">
-<meta property="og:description" content="Закрытое деловое пространство без пафоса, пустой болтовни и сложных иерархий.">
+<meta property="og:description" content="48 шагов от красных арбузов до бирюзовых городов. Закрытое деловое пространство без пафоса и пустой болтовни.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://barmng.ru/">
 
@@ -17,7 +17,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="BAR MNG">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230F172A'/%3E%3Ctext%20x='32'%20y='41'%20text-anchor='middle'%20font-family='Arial'%20font-size='25'%20font-weight='700'%20fill='%230D9488'%3EBM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230F172A'/%3E%3Ctext%20x='32'%20y='41'%20text-anchor='middle'%20font-family='Arial'%20font-size='24'%20font-weight='800'%20fill='%230D9488'%3EBM%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,8 @@
           'c-graphite': '#1E293B',
           'c-teal': '#0D9488',
           'c-gold': '#D97706',
-          'c-ivory': '#F8FAFC'
+          'c-ivory': '#F8FAFC',
+          'c-red': '#DC2626'
         },
         fontFamily: {
           heading: ['Montserrat', 'system-ui', 'sans-serif'],
@@ -51,6 +52,7 @@
     --color-teal: #0D9488;
     --color-gold: #D97706;
     --color-ivory: #F8FAFC;
+    --color-red: #DC2626;
   }
 
   html {
@@ -108,16 +110,15 @@
 
 <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
   <div class="absolute -top-48 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-c-teal/20 blur-[130px]"></div>
-  <div class="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-c-gold/10 blur-[130px]"></div>
+  <div class="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-c-red/10 blur-[130px]"></div>
   <div class="absolute top-1/2 left-0 h-[360px] w-[360px] rounded-full bg-c-teal/10 blur-[130px]"></div>
 </div>
 
-<header id="top" class="sticky top-0 z-50 border-b border-white/10 bg-c-black/80 backdrop-blur-xl">
+<header id="top" class="sticky top-0 z-50 border-b border-white/10 bg-c-black/85 backdrop-blur-xl">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4">
-
       <a href="#top" class="group flex min-w-0 items-center gap-2 sm:gap-3" aria-label="BAR MNG — на главную">
-        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-c-teal to-emerald-500 font-heading text-[13px] font-black tracking-tight text-white shadow-lg shadow-c-teal/30 transition group-hover:scale-105 sm:h-10 sm:w-10 sm:text-sm">BM</span>
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-c-red via-c-teal to-emerald-500 font-heading text-[13px] font-black tracking-tight text-white shadow-lg shadow-c-teal/30 transition group-hover:scale-105 sm:h-10 sm:w-10 sm:text-sm">BM</span>
         <span class="min-w-0">
           <span class="block truncate font-heading text-base font-extrabold leading-none tracking-tight sm:text-lg">BAR MNG</span>
           <span class="mt-1 block truncate text-[9px] font-medium uppercase leading-none tracking-[0.14em] text-c-teal sm:text-[10px]">Бирюзовая Академия России</span>
@@ -128,42 +129,48 @@
         <a href="tel:+79601554040" class="hidden text-sm font-semibold text-c-ivory/80 transition hover:text-c-teal md:block">
           +7 (960) 155-40-40
         </a>
-
         <a href="tel:+79601554040" aria-label="Позвонить +7 960 155-40-40"
            class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-c-teal transition hover:border-c-teal/50 hover:bg-c-teal/10 md:hidden">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
         </a>
-
         <a href="#form"
            class="inline-flex items-center justify-center rounded-xl bg-c-teal px-3.5 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-c-teal/25 transition hover:bg-teal-600 active:scale-[0.98] sm:px-5 sm:text-sm">
           <span class="sm:hidden">Войти</span>
           <span class="hidden sm:inline">Войти в круг</span>
         </a>
       </nav>
-
     </div>
   </div>
 </header>
 
 <section class="relative">
-  <div class="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+  <div class="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
     <div class="mx-auto max-w-3xl text-center">
 
-      <span class="inline-flex items-center gap-2 rounded-full border border-c-teal/30 bg-c-teal/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-c-teal sm:text-xs">
-        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-c-teal"></span>
-        Запуск 03.02.2027 · Липецк
-      </span>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span class="inline-flex items-center gap-2 rounded-full border border-c-red/40 bg-c-red/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-red-400 sm:text-xs">
+          Бар «Мама, не горюй»
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-c-teal/30 bg-c-teal/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-c-teal sm:text-xs">
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-c-teal"></span>
+          Запуск 03.02.2027 · Липецк
+        </span>
+      </div>
 
       <h1 class="mt-6 font-heading text-[28px] font-black leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
         Место, где сильные идеи превращаются в
-        <span class="text-c-teal">живой результат</span>
+        <span class="bg-gradient-to-r from-c-red via-c-gold to-c-teal bg-clip-text text-transparent">живой результат</span>
       </h1>
 
       <h2 class="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-c-ivory/70 sm:text-lg">
         Бирюзовая Академия России. Закрытое деловое пространство без пафоса, пустой болтовни и сложных иерархий.
       </h2>
+
+      <p class="mx-auto mt-4 max-w-xl text-sm font-semibold text-c-gold sm:text-base">
+        48 шагов от красных арбузов до бирюзовых городов
+      </p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <a href="#form"
@@ -187,43 +194,61 @@
 <section id="borsch" class="py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
-    <div class="mb-10 text-center sm:mb-14">
+    <div class="mb-8 text-center sm:mb-12">
       <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Смысловой якорь</p>
       <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
         БОРЩ — это не еда. Это наш код.
       </h2>
     </div>
 
+    <div class="mx-auto mb-8 flex max-w-3xl items-center gap-4 rounded-2xl border border-c-red/30 bg-gradient-to-r from-c-red/15 via-c-graphite to-c-teal/15 p-4 sm:p-5">
+      <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-c-black">
+        <img src="logo-barmng.jpg" alt="Мама, не горюй" class="h-full w-full object-cover"
+             onerror="this.style.display='none'; var f=this.nextElementSibling; f.style.display='grid';">
+        <div class="hidden h-full w-full place-items-center bg-gradient-to-br from-c-red/30 to-c-teal/30 text-2xl" style="display:none">🍷</div>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-red-400 sm:text-xs">Бар «Мама, не горюй»</div>
+        <div class="mt-1 font-heading text-base font-extrabold leading-snug sm:text-lg">48 шагов от красных арбузов до бирюзовых городов</div>
+        <div class="mt-1 text-xs leading-relaxed text-c-ivory/60">Красный — про энергию, людей и щедрость. Бирюзовый — про будущее и живой результат.</div>
+      </div>
+    </div>
+
     <div class="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
 
       <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40">
-        <span class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-teal/10 transition duration-300 group-hover:text-c-teal/20">Б</span>
+        <img src="city.jpg" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 transition duration-500 group-hover:opacity-30" onerror="this.style.display='none';">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-c-graphite via-c-graphite/80 to-transparent"></div>
+        <span class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-teal/15 transition duration-300 group-hover:text-c-teal/25">Б</span>
         <h3 class="relative font-heading text-lg font-bold">Будущее</h3>
-        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/70">
+        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/75">
           Строим проекты, которые работают на опережение.
         </p>
       </article>
 
-      <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40">
-        <span class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-teal/10 transition duration-300 group-hover:text-c-teal/20">О</span>
+      <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-red/40">
+        <span class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-red/15 transition duration-300 group-hover:text-c-red/25">О</span>
         <h3 class="relative font-heading text-lg font-bold">Основа</h3>
-        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/70">
+        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/75">
           Опора на твёрдые смыслы, реальные дела и здравый смысл.
         </p>
       </article>
 
-      <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40">
-        <span class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-teal/10 transition duration-300 group-hover:text-c-teal/20">Р</span>
+      <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-red/40">
+        <img src="eagle.jpg" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 transition duration-500 group-hover:opacity-30" onerror="this.style.display='none';">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-c-graphite via-c-graphite/80 to-transparent"></div>
+        <span class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-gold/15 transition duration-300 group-hover:text-c-gold/25">Р</span>
         <h3 class="relative font-heading text-lg font-bold">России</h3>
-        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/70">
+        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/75">
           Делаем здесь и сейчас, усиливая локальные бизнесы и людей.
         </p>
       </article>
 
       <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40">
-        <span class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-teal/10 transition duration-300 group-hover:text-c-teal/20">Щ</span>
+        <div class="pointer-events-none absolute -right-3 -top-7 select-none font-heading text-[110px] font-black leading-none text-c-gold/10 transition duration-300 group-hover:text-c-gold/20">Щ</div>
+        <div class="relative mb-3 inline-flex rounded-lg bg-c-red/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-red-400">БОРЩ</div>
         <h3 class="relative font-heading text-lg font-bold">Щедрость</h3>
-        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/70">
+        <p class="relative mt-2.5 text-sm leading-relaxed text-c-ivory/75">
           Отдаём пользу первыми. Здесь зарабатывают те, кто создаёт ценность.
         </p>
       </article>
@@ -316,9 +341,9 @@
         </button>
       </article>
 
-      <article class="flex flex-col rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40">
+      <article class="flex flex-col rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-red/40">
         <div class="flex items-center gap-3">
-          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-teal/15 text-xl">🔥</span>
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-red/15 text-xl">🔥</span>
           <h3 class="font-heading text-lg font-bold">Затейник</h3>
         </div>
         <p class="mt-4 flex-1 text-sm leading-relaxed text-c-ivory/70">
@@ -382,7 +407,7 @@
 <section id="event" class="py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
-    <div class="overflow-hidden rounded-3xl border border-c-gold/30 bg-gradient-to-br from-c-gold/10 via-c-graphite to-c-graphite p-6 sm:p-10">
+    <div class="overflow-hidden rounded-3xl border border-c-gold/30 bg-gradient-to-br from-c-red/15 via-c-graphite to-c-teal/15 p-6 sm:p-10">
       <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Ключевое событие</p>
       <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
         Запуск 3 февраля 2027
@@ -393,7 +418,7 @@
 
       <div class="mt-7 grid gap-3 sm:grid-cols-2">
         <div class="rounded-2xl border border-white/10 bg-c-black/50 p-5">
-          <div class="font-heading text-3xl font-black text-c-gold sm:text-4xl">80</div>
+          <div class="font-heading text-3xl font-black text-c-red sm:text-4xl">80</div>
           <div class="mt-1 text-xs text-c-ivory/60 sm:text-sm">мест офлайн</div>
         </div>
         <div class="rounded-2xl border border-white/10 bg-c-black/50 p-5">
@@ -459,22 +484,25 @@
 
   </div>
 </section>
-  <section id="creator" class="py-16 sm:py-24">
+
+<section id="creator" class="py-16 sm:py-24">
   <div class="mx-auto max-w-5xl px-4 sm:px-6">
 
     <div class="grid gap-10 lg:grid-cols-[320px_1fr] lg:items-center lg:gap-14">
 
       <div class="relative mx-auto w-full max-w-[320px]">
-        <div class="aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-c-graphite">
-          <div class="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-c-graphite via-c-graphite to-c-teal/20 p-6">
-            <div class="grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-c-teal/40 to-c-gold/30 text-3xl font-heading font-black text-c-ivory/80">
-              АР
-            </div>
+        <div class="relative aspect-[4/5] overflow-hidden rounded-3xl border border-c-red/30 bg-c-graphite">
+          <img src="founder.jpg" alt="Александр Рощупкин — основатель BarMNG" class="h-full w-full object-cover"
+               onerror="this.style.display='none'; var f=document.getElementById('founderFallback'); f.classList.remove('hidden'); f.classList.add('flex');">
+          <div id="founderFallback" class="hidden h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-c-graphite via-c-graphite to-c-teal/20 p-6">
+            <div class="grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-c-red/50 to-c-teal/40 text-3xl font-heading font-black text-c-ivory/90">АР</div>
             <div class="text-center">
               <div class="font-heading text-sm font-bold tracking-wide">Александр Рощупкин</div>
               <div class="mt-1 text-[10px] uppercase tracking-[0.18em] text-c-ivory/40">основатель BarMNG</div>
             </div>
           </div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-c-black/90 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 text-xs font-semibold text-c-ivory">Александр Рощупкин · основатель</div>
         </div>
         <div class="absolute -bottom-4 -right-3 rounded-2xl border border-c-gold/40 bg-c-black/85 px-4 py-2 text-[11px] font-bold text-c-gold backdrop-blur sm:-right-4 sm:text-xs">
           20 лет практики
@@ -490,9 +518,10 @@
           «Меня зовут Александр Рощупкин. 20 лет я ищу особые смыслы и решаю сложные задачи спартанским способом: минимальными усилиями получать максимальный результат. BarMNG — это место, где собраны такие же практики».
         </p>
         <div class="mt-6 flex flex-wrap gap-2">
+          <span class="rounded-full border border-c-red/30 bg-c-red/10 px-3 py-1.5 text-[11px] font-semibold text-red-300 sm:text-xs">Мама, не горюй</span>
           <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-c-ivory/70 sm:text-xs">Спартанский подход</span>
           <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-c-ivory/70 sm:text-xs">Практика вместо теории</span>
-          <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-c-ivory/70 sm:text-xs">Живой результат</span>
+          <span class="rounded-full border border-c-teal/30 bg-c-teal/10 px-3 py-1.5 text-[11px] font-semibold text-c-teal sm:text-xs">48 шагов</span>
         </div>
       </div>
 
@@ -704,10 +733,10 @@
 
         <p id="testMsg" class="hidden text-sm text-red-300"></p>
 
-        <div id="testResult" class="hidden rounded-2xl border border-c-gold/40 bg-c-gold/10 p-5">
+        <div id="testResult" class="hidden rounded-2xl border border-c-gold/50 bg-gradient-to-br from-c-gold/15 to-c-graphite p-5">
           <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-c-gold">Рекомендация</p>
-          <h3 id="testResultRole" class="mt-2 font-heading text-2xl font-black"></h3>
-          <p id="testResultText" class="mt-2 text-sm leading-relaxed text-c-ivory/75"></p>
+          <h3 id="testResultRole" class="mt-2 font-heading text-2xl font-black text-c-gold"></h3>
+          <p id="testResultText" class="mt-2 text-sm leading-relaxed text-c-ivory/80"></p>
           <button type="button" id="applyTestRole"
                   class="mt-4 w-full rounded-xl bg-c-teal px-4 py-3 text-sm font-bold text-white transition hover:bg-teal-600 active:scale-[0.98]">
             Подставить эту роль в заявку
@@ -816,7 +845,7 @@
     <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
 
       <div class="flex items-center gap-3">
-        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-c-teal to-emerald-500 font-heading text-sm font-black text-white">BM</span>
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-c-red via-c-teal to-emerald-500 font-heading text-sm font-black text-white">BM</span>
         <div>
           <div class="font-heading text-base font-extrabold leading-none">BAR MNG</div>
           <div class="mt-1 text-[10px] uppercase tracking-[0.14em] text-c-teal">Бирюзовая Академия России</div>
@@ -826,7 +855,7 @@
       <div class="flex flex-col gap-2 text-sm">
         <a href="tel:+79601554040" class="font-semibold text-c-ivory/80 transition hover:text-c-teal">+7 (960) 155-40-40</a>
         <span class="text-c-ivory/50">Липецк · «Романово стейк энд вин»</span>
-        <span class="text-c-ivory/50">Запуск 03.02.2027</span>
+        <span class="text-c-ivory/50">Запуск 03.02.2027 · Бар «Мама, не горюй»</span>
       </div>
 
     </div>
@@ -846,7 +875,7 @@
 
     <div class="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-c-ivory/40 sm:flex-row sm:items-center sm:justify-between">
       <span>© 2026–2027 BAR MNG · barmng.ru</span>
-      <span>Закрытое деловое пространство</span>
+      <span>48 шагов от красных арбузов до бирюзовых городов</span>
     </div>
   </div>
 </footer>
@@ -869,7 +898,6 @@
 </div>
 
 <div class="fixed bottom-24 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6 md:bottom-6">
-
   <button type="button" id="toTop" aria-label="Наверх"
           class="hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-c-graphite/90 text-c-ivory shadow-lg backdrop-blur transition hover:border-c-teal/50 hover:bg-c-teal hover:text-white active:scale-95">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -883,7 +911,6 @@
       <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
     </svg>
   </a>
-
 </div>
 
 <nav class="safe-bottom fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-c-black/95 backdrop-blur-xl md:hidden" aria-label="Быстрые переходы">
@@ -921,7 +948,7 @@
       var iconSvg = 'data:image/svg+xml,' + encodeURIComponent(
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>" +
         "<rect width='64' height='64' rx='14' fill='#0F172A'/>" +
-        "<text x='32' y='41' text-anchor='middle' font-family='Arial, sans-serif' font-size='25' font-weight='700' fill='#0D9488'>BM</text>" +
+        "<text x='32' y='41' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' font-weight='800' fill='#0D9488'>BM</text>" +
         '</svg>'
       );
 
@@ -961,7 +988,6 @@
     try {
       var params = new URLSearchParams(window.location.search);
       var fromUrl = params.get('ref');
-
       if (fromUrl) {
         refCode = fromUrl.trim();
         try { sessionStorage.setItem('barmng_ref', refCode); } catch (e) {}
@@ -1085,7 +1111,6 @@
 
   function calculateTest() {
     hideTestMsg();
-
     var q1 = document.querySelector('input[name="q1"]:checked');
     var q2 = document.querySelector('input[name="q2"]:checked');
     var q3 = document.querySelector('input[name="q3"]:checked');
@@ -1097,7 +1122,6 @@
 
     var roles = ['Завсегдатай', 'Затейник', 'Хлебосол', 'Соратник', 'Сомелье смыслов'];
     var counts = {};
-
     roles.forEach(function (role) { counts[role] = 0; });
 
     [q1.value, q2.value, q3.value].forEach(function (value) {
@@ -1133,7 +1157,6 @@
             break;
           }
         }
-
         roleSelect.classList.remove('role-flash');
         void roleSelect.offsetWidth;
         roleSelect.classList.add('role-flash');
@@ -1153,7 +1176,6 @@
 
       if (roleSelect) {
         var matched = false;
-
         for (var i = 0; i < roleSelect.options.length; i++) {
           if (roleSelect.options[i].value === role || roleSelect.options[i].text === role) {
             roleSelect.selectedIndex = i;
@@ -1161,7 +1183,6 @@
             break;
           }
         }
-
         if (!matched) roleSelect.value = role;
 
         roleSelect.classList.remove('role-flash');
@@ -1169,6 +1190,9 @@
         roleSelect.classList.add('role-flash');
         setTimeout(function () { roleSelect.classList.remove('role-flash'); }, 1200);
       }
+
+      testResult = null;
+      if (testResultBox) testResultBox.classList.add('hidden');
 
       hideMessage();
       scrollToForm();
@@ -1269,13 +1293,9 @@
     })
     .catch(function (error) {
       setLoading(false);
-
-      var hint = 'Если вы открыли страницу в webview/предпросмотре, откройте её в обычном браузере или на HTTPS-хостинге.';
-
       showMessage(
-        'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram. ' +
-        hint +
-        ' (' + (error && error.message ? error.message : 'сеть') + ')',
+        'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram. Если вы открыли страницу в webview/предпросмотре, откройте её в обычном браузере или на HTTPS-хостинге. (' +
+        (error && error.message ? error.message : 'сеть') + ')',
         'error'
       );
     });
@@ -1327,7 +1347,6 @@
 
       event.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
       if (history.replaceState) history.replaceState(null, '', href);
     });
   });
