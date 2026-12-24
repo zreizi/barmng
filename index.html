@@ -1258,6 +1258,7 @@
         return showFormError('Проверьте корректность Email.');
       }
       if (!consent) return showFormError('Нужно согласие на обработку персональных данных.');
+            if (!role) return showFormError('Выберите роль или формат участия.');
 
       formMsg.classList.add('hidden');
       submitBtn.disabled = true;
