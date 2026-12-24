@@ -141,6 +141,9 @@
     }
   }
 
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -363,6 +366,63 @@
     </div>
   </div>
 </section>
+<section id="audience" class="py-16 sm:py-24 reveal">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+
+    <div class="mb-8 text-center sm:mb-12">
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Целевая аудитория</p>
+      <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
+        Кому подходит BarMNG
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-c-ivory/60 sm:text-base">
+        Ядро сообщества — практикующие предприниматели, руководители, эксперты и создатели проектов 25–50 лет, которые переросли формат «купи-продай» и жёсткий менеджмент.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:gap-5 lg:grid-cols-3">
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 0ms">
+        <div class="text-2xl">🛡️</div>
+        <h3 class="mt-4 font-heading text-lg font-bold">Усталость от токсичной среды</h3>
+        <p class="mt-2 text-sm leading-relaxed text-c-ivory/70">
+          Нужен живой, честный диалог, понятные смыслы и окружение со схожими ценностями — в духе щедрости, доверия и партнёрства.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 70ms">
+        <div class="text-2xl">🧭</div>
+        <h3 class="mt-4 font-heading text-lg font-bold">Поиск новых моделей управления</h3>
+        <p class="mt-2 text-sm leading-relaxed text-c-ivory/70">
+          Интерес к бирюзовым организациям, самоорганизации, кросс-маркетингу без огромных бюджетов и принципу «максимум результата при разумных усилиях».
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 140ms">
+        <div class="text-2xl">🤝</div>
+        <h3 class="mt-4 font-heading text-lg font-bold">Монетизация нетворкинга</h3>
+        <p class="mt-2 text-sm leading-relaxed text-c-ivory/70">
+          Привычка знакомить людей и рекомендовать книги и сервисы превращается в прозрачную систему пользы внутри сообщества.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="reveal mt-8 rounded-2xl border border-c-red/25 bg-c-red/5 p-5 sm:p-6">
+      <div class="flex items-start gap-3">
+        <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-red/15 text-base">✕</span>
+        <div>
+          <h3 class="font-heading text-base font-bold text-red-300 sm:text-lg">Кого не зовём</h3>
+          <ul class="mt-2 space-y-1 text-sm leading-relaxed text-c-ivory/70">
+            <li>— Любителей «волшебных таблеток» и быстрых результатов без усилий.</li>
+            <li>— Искателей пассивного заработка без участия в жизни сообщества.</li>
+            <li>— Тех, кто не готов делиться пользой и поддерживать других.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 <section id="roles" class="py-16 sm:py-24 reveal">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -456,6 +516,281 @@
   </div>
 </section>
 
+<section id="roles-ladder" class="py-16 sm:py-24 reveal">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+
+    <div class="mb-8 text-center sm:mb-12">
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Функции и рост</p>
+      <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
+        Лестница ролей в сообществе
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-c-ivory/60 sm:text-base">
+        За каждой ролью закреплены конкретные задачи и зона ответственности — чтобы система развивалась без хаоса.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:gap-5">
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-5 sm:p-6" style="transition-delay: 0ms">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-teal/15 text-xl">🪑</span>
+            <div>
+              <h3 class="font-heading text-lg font-bold">1. Завсегдатай</h3>
+              <p class="text-xs text-c-ivory/50">Участник и пользователь среды</p>
+            </div>
+          </div>
+          <span class="w-fit rounded-lg border border-c-teal/30 bg-c-teal/10 px-3 py-1.5 text-[11px] font-bold text-c-teal">Базовый вход</span>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Посещает встречи, читает и обсуждает книги, проходит диагностику БОРЩ, тестирует инструменты на своём бизнесе. Делится впечатлениями и при желании приглашает первых знакомых.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-5 sm:p-6" style="transition-delay: 70ms">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-red/15 text-xl">🔥</span>
+            <div>
+              <h3 class="font-heading text-lg font-bold">2. Затейник</h3>
+              <p class="text-xs text-c-ivory/50">Организатор локальной активности</p>
+            </div>
+          </div>
+          <span class="w-fit rounded-lg border border-c-red/30 bg-c-red/10 px-3 py-1.5 text-[11px] font-bold text-red-300">3 активных Завсегдатая</span>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Собирает вокруг себя микро-группу (от 3 человек). Инициирует мини-встречи, неформальные обсуждения, совместные выезды или книжные завтраки. Помогает новичкам освоиться.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-5 sm:p-6" style="transition-delay: 140ms">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-teal/15 text-xl">🤝</span>
+            <div>
+              <h3 class="font-heading text-lg font-bold">3. Хлебосол</h3>
+              <p class="text-xs text-c-ivory/50">Координатор и связующее звено</p>
+            </div>
+          </div>
+          <span class="w-fit rounded-lg border border-c-teal/30 bg-c-teal/10 px-3 py-1.5 text-[11px] font-bold text-c-teal">5 Завсегдатаев + 2 Затейника</span>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Создаёт тёплую, гостеприимную атмосферу в своей ветке. Знакомит участников друг с другом для кросс-маркетинга, помогает Завсегдатаям дорасти до Затейников и поддерживает регулярный ритм общения.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-5 sm:p-6" style="transition-delay: 210ms">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-teal/15 text-xl">💪</span>
+            <div>
+              <h3 class="font-heading text-lg font-bold">4. Соратник</h3>
+              <p class="text-xs text-c-ivory/50">Системный лидер и наставник</p>
+            </div>
+          </div>
+          <span class="w-fit rounded-lg border border-c-gold/30 bg-c-gold/10 px-3 py-1.5 text-[11px] font-bold text-c-gold">Команда 30+ и 2 Хлебосола</span>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Управляет ядром команды (от 30 человек). Проводит презентации сообщества, обучает новичков, курирует Хлебосолов и следит за тем, чтобы структура развивалась без кассовых и организационных сбоев.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-c-gold/60 bg-gradient-to-b from-c-gold/10 to-c-graphite p-5 shadow-xl shadow-c-gold/10 sm:p-6" style="transition-delay: 280ms">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-gold/20 text-xl">🍷</span>
+            <div>
+              <h3 class="font-heading text-lg font-bold text-c-gold">5. Сомелье смыслов</h3>
+              <p class="text-xs text-c-ivory/50">Архитектор среды и ментор</p>
+            </div>
+          </div>
+          <span class="w-fit rounded-lg border border-c-gold/40 bg-c-gold/15 px-3 py-1.5 text-[11px] font-bold text-c-gold">Команда 100+ и 3 Соратника</span>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/80">
+          Высшая экспертная роль перед региональным Городовым. Упаковывает ценности и методологию сообщества, ведёт стратегические сессии, формирует повестку, обучает Соратников и участвует в развитии всей экосистемы.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="activities" class="py-16 sm:py-24 reveal">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+
+    <div class="mb-8 text-center sm:mb-12">
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Активности</p>
+      <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
+        Что можно делать в сообществе
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-c-ivory/60 sm:text-base">
+        Единая экосистема для роста, общения и практических результатов.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 0ms">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-teal/15 text-xl">🧪</span>
+          <h3 class="font-heading text-lg font-bold">Диагностика БОРЩ</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Оценивайте состояние своего бизнеса, личных ресурсов и точек роста по методологии «Будущее, основа России — щедрость».
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 70ms">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-gold/15 text-xl">📚</span>
+          <h3 class="font-heading text-lg font-bold">Смыслы и книги</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Книжные клубы, обзоры современной литературы по управлению и саморазвитию, стратсессии и разборы реальных кейсов.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 140ms">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-red/15 text-xl">🔄</span>
+          <h3 class="font-heading text-lg font-bold">Кросс-маркетинг</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Находите партнёрские коллаборации, обменивайтесь клиентами и ресурсами внутри сети вместо холодной рекламы.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 210ms">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-teal/15 text-xl">☕</span>
+          <h3 class="font-heading text-lg font-bold">Живые и онлайн-встречи</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Деловые завтраки, банные и оздоровительные ритуалы, бизнес-игры и мастермайнды в вашем городе.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 280ms">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-gold/15 text-xl">🎯</span>
+          <h3 class="font-heading text-lg font-bold">Среда и нетворкинг</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Окружение практиков со схожими ценностями, где знакомства переходят в совместные проекты.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-6 transition duration-300 hover:-translate-y-1 hover:border-c-teal/40" style="transition-delay: 350ms">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-c-red/15 text-xl">🎭</span>
+          <h3 class="font-heading text-lg font-bold">Рост и новые роли</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-c-ivory/70">
+          Развивайтесь от Завсегдатая до Затейника, Хлебосола, Соратника и Сомелье смыслов — берите на себя новые функции в сообществе.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="economy" class="py-16 sm:py-24 reveal">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+
+    <div class="mb-8 text-center sm:mb-12">
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Прозрачная модель</p>
+      <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
+        Экономика сообщества 60 / 40
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-c-ivory/60 sm:text-base">
+        С каждого входящего платежа деньги автоматически делятся на два фонда: 40% — команда и операционная деятельность, 60% — фонд оплаты участников.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-c-graphite p-6">
+        <div class="font-heading text-3xl font-black text-c-teal sm:text-4xl">40%</div>
+        <h3 class="mt-2 font-heading text-lg font-bold">Команда</h3>
+        <p class="mt-2 text-sm leading-relaxed text-c-ivory/70">
+          Разработка, IT, организация встреч, наставничество, резервный фонд, прибыль основателей.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-c-gold/40 bg-gradient-to-b from-c-gold/10 to-c-graphite p-6">
+        <div class="font-heading text-3xl font-black text-c-gold sm:text-4xl">60%</div>
+        <h3 class="mt-2 font-heading text-lg font-bold text-c-gold">Фонд оплаты участников</h3>
+        <p class="mt-2 text-sm leading-relaxed text-c-ivory/75">
+          Распределяется между активными ролями по цепочке вверх — от личного бонуса до пула лидеров.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-c-graphite">
+      <div class="overflow-x-auto no-scrollbar">
+        <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+          <thead class="bg-white/5 text-[10px] uppercase tracking-wider text-c-ivory/50 sm:text-xs">
+            <tr>
+              <th class="px-4 py-3">Роль</th>
+              <th class="px-4 py-3">Личный бонус</th>
+              <th class="px-4 py-3">Глубина</th>
+              <th class="px-4 py-3">Бонус развития / пул</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr>
+              <td class="px-4 py-3 font-semibold">Завсегдатай</td>
+              <td class="px-4 py-3 text-c-teal">15%</td>
+              <td class="px-4 py-3 text-c-ivory/50">—</td>
+              <td class="px-4 py-3 text-c-ivory/50">—</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Затейник</td>
+              <td class="px-4 py-3 text-c-teal">20%</td>
+              <td class="px-4 py-3">2-я: 10%</td>
+              <td class="px-4 py-3 text-c-ivory/50">—</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Хлебосол</td>
+              <td class="px-4 py-3 text-c-teal">25%</td>
+              <td class="px-4 py-3">2-я: 10% · 3-я: 5%</td>
+              <td class="px-4 py-3 text-c-ivory/50">—</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Соратник</td>
+              <td class="px-4 py-3 text-c-teal">25%</td>
+              <td class="px-4 py-3">2-я: 10% · 3-я: 5% · 4-я: 5%</td>
+              <td class="px-4 py-3 text-c-gold">5% наставник</td>
+            </tr>
+            <tr class="bg-c-gold/5">
+              <td class="px-4 py-3 font-semibold text-c-gold">Сомелье смыслов</td>
+              <td class="px-4 py-3 text-c-teal">25%</td>
+              <td class="px-4 py-3">2-я: 10% · 3-я: 5% · 4-я: 5% · 5-я: 5%</td>
+              <td class="px-4 py-3 text-c-gold">10% пул лидеров + наставник</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="px-4 py-2 text-[10px] text-c-ivory/40 sm:hidden">← прокрутите таблицу →</p>
+    </div>
+
+    <div class="mt-6 rounded-2xl border border-c-teal/25 bg-c-teal/5 p-5 sm:p-6">
+      <h3 class="font-heading text-base font-bold sm:text-lg">Пример на чеке 10 000 ₽</h3>
+      <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-c-ivory/75">
+        <li>— 4 000 ₽ (40%) → команда.</li>
+        <li>— 6 000 ₽ (60%) → сеть: 2 500 ₽ личному пригласителю (Хлебосол), 1 000 ₽ — 2-я линия, 500 ₽ — 3-я, 500 ₽ — 4-я, 500 ₽ — 5-я, 1 000 ₽ — пул лидеров и наставник.</li>
+      </ul>
+      <p class="mt-3 text-xs text-c-ivory/50">
+        Итог: 6 000 ₽ (ровно 60%) уходит в сеть — кассовый разрыв математически невозможен.
+      </p>
+    </div>
+
+    <div class="mt-6 rounded-2xl border border-c-red/25 bg-c-red/5 p-5">
+      <p class="text-xs leading-relaxed text-c-ivory/60">
+        <span class="font-bold text-red-300">Важно:</span> детальная механика начислений, компрессия и выплаты доступны в личном кабинете после регистрации и юридической проверки модели. На сайте — только принцип 60/40 и лестница ролей. Юридическую квалификацию модели и налоговую схему выплат обеспечивает заказчик.
+      </p>
+    </div>
+
+  </div>
+</section>
 <section id="event" class="py-16 sm:py-24 reveal">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
@@ -543,7 +878,7 @@
         </button>
       </div>
       <p class="mt-3 text-[11px] leading-relaxed text-c-ivory/50">
-        Полноценный эквайринг подключается на следующем этапе (Спринт 1). Сейчас кнопка ведёт к заявке — пришлём реквизиты и подтвердим формат.
+        Полноценный эквайринг подключается на следующем этапе (Спринт 4). Сейчас кнопка ведёт к заявке — пришлём реквизиты и подтвердим формат.
       </p>
     </div>
 
@@ -583,9 +918,10 @@
           «Меня зовут Александр Рощупкин. 20 лет я ищу особые смыслы и решаю сложные задачи спартанским способом: минимальными усилиями получать максимальный результат. BarMNG — это место, где собраны такие же практики».
         </p>
         <div class="mt-5 inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-lg">
-  <img src="alero.jpg.png" alt="AleRo global.ru" class="h-9 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-  <span style="display:none" class="font-heading text-sm font-extrabold text-c-black">AleRo global.ru</span>
-</div>
+          <img src="alero.jpg.png" alt="AleRo global.ru" class="h-9 w-auto object-contain"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span style="display:none" class="font-heading text-sm font-extrabold text-c-black">AleRo global.ru</span>
+        </div>
         <div class="mt-6 flex flex-wrap gap-2">
           <span class="rounded-full border border-c-red/30 bg-c-red/10 px-3 py-1.5 text-[11px] font-semibold text-red-300 sm:text-xs">Мама, не горюй</span>
           <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-c-ivory/70 sm:text-xs">Спартанский подход</span>
@@ -817,6 +1153,235 @@
   </div>
 </section>
 
+<section id="borsch-quiz" class="py-16 sm:py-24 reveal">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6">
+
+    <div class="text-center">
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Полная диагностика</p>
+      <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
+        Интерактивный опросник БОРЩ
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-c-ivory/60 sm:text-base">
+        16 вопросов, 5 вариантов ответа, радар по 4 осям, проверка узкого горлышка, назначенная книга, план на 90 дней и JSON для нейросети.
+      </p>
+    </div>
+
+    <div class="mt-8 rounded-3xl border border-white/10 bg-c-graphite p-5 sm:p-8">
+      <div class="grid gap-4 sm:grid-cols-2">
+
+        <div class="rounded-2xl border border-white/10 bg-c-black/40 p-4">
+          <div class="text-xl">🧭</div>
+          <h3 class="mt-2 font-heading text-sm font-bold">16 вопросов</h3>
+          <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Пошаговая диагностика с возможностью вернуться назад и точками прогресса.</p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-c-black/40 p-4">
+          <div class="text-xl">📊</div>
+          <h3 class="mt-2 font-heading text-sm font-bold">Радар по 4 осям</h3>
+          <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Наглядный результат: где сильные стороны, а где узкое горлышко.</p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-c-black/40 p-4">
+          <div class="text-xl">📚</div>
+          <h3 class="mt-2 font-heading text-sm font-bold">Книга и план на 90 дней</h3>
+          <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Персональная рекомендация и пошаговый план действий.</p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-c-black/40 p-4">
+          <div class="text-xl">🤖</div>
+          <h3 class="mt-2 font-heading text-sm font-bold">JSON для нейросети</h3>
+          <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Копирование результата для передачи во внешний AI-сервис.</p>
+        </div>
+
+      </div>
+
+      <div class="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <button type="button" data-role="Диагностика БОРЩ"
+                class="inline-flex w-full items-center justify-center rounded-xl bg-c-teal px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-c-teal/30 transition hover:bg-teal-600 active:scale-[0.98] sm:w-auto">
+          Начать опросник
+        </button>
+        <a href="https://t.me/barmng_leads_bot" target="_blank" rel="noopener noreferrer"
+           class="inline-flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-c-ivory transition hover:border-c-teal/50 hover:bg-c-teal/10 active:scale-[0.98] sm:w-auto">
+          Задать вопрос в Telegram
+        </a>
+      </div>
+
+      <p class="mt-4 text-center text-[11px] leading-relaxed text-c-ivory/40">
+        Опросник открывается в отдельном окне/странице. Если кнопка пока не активна — оставьте заявку, и мы сообщим о запуске.
+      </p>
+    </div>
+
+  </div>
+</section>
+<section id="matching" class="py-16 sm:py-24 reveal">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+
+    <div class="mb-8 text-center sm:mb-12">
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-c-gold sm:text-xs">Подбор партнёров</p>
+      <h2 class="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-4xl">
+        Семёрка партнёров БОРЩ
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-c-ivory/60 sm:text-base">
+        Система подбирает 7 потенциальных партнёров с учётом совместимости, города и расстояния — чтобы каждое знакомство вело к делу.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-5" style="transition-delay: 0ms">
+        <div class="text-xl">🏙️</div>
+        <h3 class="mt-2 font-heading text-sm font-bold">Справочник 1 126 городов</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-c-ivory/60">
+          Выбор места рождения строго из официального справочника с координатами — без опечаток и дублей.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-5" style="transition-delay: 70ms">
+        <div class="text-xl">🔢</div>
+        <h3 class="mt-2 font-heading text-sm font-bold">Три числа совместимости</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-c-ivory/60">
+          Число Жизненного Пути, Число Выражения (имя + фамилия) и Число Города рождения.
+        </p>
+      </article>
+
+      <article class="reveal rounded-2xl border border-white/10 bg-c-graphite p-5" style="transition-delay: 140ms">
+        <div class="text-xl">📍</div>
+        <h3 class="mt-2 font-heading text-sm font-bold">Гео-радиус</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-c-ivory/60">
+          Сначала свой город, затем до 100 км, потом соседние регионы до 300–500 км — пока не наберётся ровно 7.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-c-graphite">
+
+      <div class="border-b border-white/10 bg-white/5 px-5 py-3">
+        <h3 class="font-heading text-sm font-bold sm:text-base">Кого вы увидите в подборке</h3>
+      </div>
+
+      <ul class="divide-y divide-white/10">
+
+        <li class="flex items-start gap-3 p-4 sm:p-5">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-teal/15 font-heading text-sm font-black text-c-teal">1</span>
+          <div>
+            <div class="font-heading text-sm font-bold">Бадди по ритму</div>
+            <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Максимальное совпадение по дате рождения, свой или ближайший город. Для ежедневной поддержки и целей.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-4 sm:p-5">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-teal/15 font-heading text-sm font-black text-c-teal">2</span>
+          <div>
+            <div class="font-heading text-sm font-bold">Партнёр по кросс-маркетингу</div>
+            <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Взаимодополнение по числам — для обмена клиентами и совместных акций.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-4 sm:p-5">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-teal/15 font-heading text-sm font-black text-c-teal">3</span>
+          <div>
+            <div class="font-heading text-sm font-bold">Зеркало смыслов</div>
+            <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Совпадение по Числу Выражения — легко договариваться и проводить совместные встречи.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-4 sm:p-5">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-teal/15 font-heading text-sm font-black text-c-teal">4</span>
+          <div>
+            <div class="font-heading text-sm font-bold">Усилитель роста</div>
+            <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Совпадение по Числу Города или динамическая пара — свежий взгляд на проекты и масштаб.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-4 sm:p-5">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-red/15 font-heading text-sm font-black text-red-300">5</span>
+          <div>
+            <div class="font-heading text-sm font-bold">Кандидат в Затейники / Хлебосолы</div>
+            <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Совместимый новичок из вашего или соседнего города — можно пригласить в свою первую линию.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-4 sm:p-5">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-gold/15 font-heading text-sm font-black text-c-gold">6</span>
+          <div>
+            <div class="font-heading text-sm font-bold">Наставник / Соратник</div>
+            <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Совместимый участник более высокого статуса — для совета и разбора ситуации.</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3 p-4 sm:p-5">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-c-gold/15 font-heading text-sm font-black text-c-gold">7</span>
+          <div>
+            <div class="font-heading text-sm font-bold">Джокер</div>
+            <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Самый высокий балл совместимости во всём регионе рядом с вами.</p>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+    <div class="mt-6 grid gap-3 sm:grid-cols-2">
+
+      <div class="rounded-2xl border border-white/10 bg-c-graphite p-4">
+        <div class="flex items-center justify-between">
+          <span class="font-heading text-sm font-bold">Алексей — Затейник</span>
+          <span class="rounded-lg border border-c-teal/30 bg-c-teal/10 px-2 py-1 text-[11px] font-bold text-c-teal">92%</span>
+        </div>
+        <p class="mt-2 text-xs text-c-ivory/60">Липецк · ваш город</p>
+        <p class="mt-1 text-xs leading-relaxed text-c-ivory/70">Вы оба на пути 3 — легко запустите совместный эфир или встречу.</p>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-c-graphite p-4">
+        <div class="flex items-center justify-between">
+          <span class="font-heading text-sm font-bold">Мария — Хлебосол</span>
+          <span class="rounded-lg border border-c-gold/30 bg-c-gold/10 px-2 py-1 text-[11px] font-bold text-c-gold">85%</span>
+        </div>
+        <p class="mt-2 text-xs text-c-ivory/60">Воронеж · 125 км</p>
+        <p class="mt-1 text-xs leading-relaxed text-c-ivory/70">Взаимодополнение по числам — хороший вариант для кросс-маркетинга.</p>
+      </div>
+
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-white/10 bg-c-graphite p-5 sm:p-6">
+      <h3 class="font-heading text-base font-bold sm:text-lg">Как вы общаетесь с партнёром</h3>
+      <p class="mt-2 text-sm leading-relaxed text-c-ivory/70">
+        На старте — в привычном Telegram: бот присылает карточки друг друга и готовый «ледокол» для первого сообщения. Собственный мессенджер не нужен — общение идёт там, где удобно вам.
+      </p>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-white/10 bg-c-black/40 p-3">
+          <div class="text-xs font-bold text-c-teal">Шаг 1</div>
+          <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Регистрируетесь и заполняете анкету.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-c-black/40 p-3">
+          <div class="text-xs font-bold text-c-teal">Шаг 2</div>
+          <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Получаете 7 совместимых партнёров с карточками.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-c-black/40 p-3">
+          <div class="text-xs font-bold text-c-teal">Шаг 3</div>
+          <p class="mt-1 text-xs leading-relaxed text-c-ivory/60">Пишете в Telegram по готовому шаблону и отмечаете прогресс.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+      <button type="button" data-role="Подбор партнёров"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-c-teal px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-c-teal/30 transition hover:bg-teal-600 active:scale-[0.98] sm:w-auto">
+        Хочу в подбор партнёров
+      </button>
+      <a href="https://t.me/barmng_leads_bot" target="_blank" rel="noopener noreferrer"
+         class="inline-flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-c-ivory transition hover:border-c-teal/50 hover:bg-c-teal/10 active:scale-[0.98] sm:w-auto">
+        Задать вопрос в Telegram
+      </a>
+    </div>
+
+    <p class="mt-4 text-center text-[11px] leading-relaxed text-c-ivory/40">
+      Методология совместимости БОРЩ носит рекомендательный характер и не является научным или медицинским заключением. Подбор работает после регистрации и при наличии анкеты.
+    </p>
+
+  </div>
+</section>
+
 <section id="form" class="py-16 sm:py-24 reveal">
   <div class="mx-auto max-w-2xl px-4 sm:px-6">
 
@@ -868,7 +1433,7 @@
           </div>
 
           <div>
-            <label for="role" class="mb-1.5 block text-sm font-semibold text-c-ivory">Роль / формат</label>
+            <label for="role" class="mb-1.5 block text-sm font-semibold text-c-ivory">Роль / формат <span class="text-c-teal">*</span></label>
             <div class="relative">
               <select id="role" name="role"
                       class="w-full appearance-none rounded-xl border border-white/10 bg-c-black/60 px-4 py-3 pr-10 text-base text-c-ivory outline-none transition focus:border-c-teal focus:ring-2 focus:ring-c-teal/25">
@@ -880,6 +1445,8 @@
                 <option value="Соратник">Соратник</option>
                 <option value="Сомелье смыслов">Сомелье смыслов</option>
                 <option value="Билет 03.02.2027">Билет 03.02.2027</option>
+                <option value="Диагностика БОРЩ">Диагностика БОРЩ</option>
+                <option value="Подбор партнёров">Подбор партнёров</option>
               </select>
               <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-c-ivory/50"
                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -959,6 +1526,10 @@
       </button>
     </div>
 
+    <div class="mt-6 rounded-xl border border-white/10 bg-c-black/40 p-4 text-xs leading-relaxed text-c-ivory/50">
+      Финансовая механика и условия участия — в закрытом кабинете после регистрации. Юридическую квалификацию модели, оферту и налоговую схему выплат обеспечивает заказчик. Методология БОРЩ носит рекомендательный характер.
+    </div>
+
     <div class="mt-8 border-t border-white/10 pt-6 text-center text-xs text-c-ivory/40">
       © 2027 BAR MNG · Бирюзовая Академия России · barmng.ru
     </div>
@@ -1028,12 +1599,10 @@
 
 <script>
 (() => {
-  // === ДЕМО-КОНФИГ TELEGRAM (после демо перевыпустить через @BotFather /revoke и вынести на Cloudflare Worker) ===
   const BOT_TOKEN = '9201778548:AAE1YosSddKuZiEsNWfmwEOdnbuJhfxbiBA';
   const CHAT_ID = '9186580930';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // === ЗАХВАТ ?ref= ===
   const params = new URLSearchParams(window.location.search);
   const urlRef = params.get('ref');
   if (urlRef) {
@@ -1043,7 +1612,6 @@
     try { return sessionStorage.getItem('barmng_ref') || ''; } catch (_) { return urlRef || ''; }
   };
 
-  // === ПРОГРЕСС-БАР И КНОПКА «НАВЕРХ» ===
   const progressBar = document.getElementById('progressBar');
   const toTopBtn = document.getElementById('toTopBtn');
 
@@ -1072,7 +1640,6 @@
     });
   }
 
-  // === SCROLL REVEAL (IntersectionObserver) ===
   const reveals = document.querySelectorAll('.reveal');
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     reveals.forEach(el => el.classList.add('is-visible'));
@@ -1088,7 +1655,6 @@
     reveals.forEach(el => revealObserver.observe(el));
   }
 
-  // === СЧЁТЧИКИ (80 / 10 000) ===
   const formatNum = (val, sep) => {
     const str = String(Math.round(val));
     return sep ? str.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : str;
@@ -1128,7 +1694,6 @@
     }
   }
 
-  // === ТАБЫ «12 ВЫГОД» ===
   const tabs = document.querySelectorAll('[data-audience]');
   const panels = document.querySelectorAll('[data-panel]');
   tabs.forEach(tab => {
@@ -1156,7 +1721,6 @@
     });
   });
 
-  // === ВЫБОР РОЛИ И КНОПКА «ОПЛАТИТЬ 1 800 ₽» ===
   const roleSelect = document.getElementById('role');
   const formSection = document.getElementById('form');
 
@@ -1179,7 +1743,6 @@
     btn.addEventListener('click', () => selectRoleAndScroll('Практик (1 800 ₽)'));
   });
 
-  // === МИНИ-ТЕСТ «БОРЩ» ===
   const roleDescriptions = {
     'Завсегдатай': 'Вам ближе свой невидимый стул в кругу единомышленников, честный разговор без масок и надёжная опора.',
     'Затейник': 'Ваш драйв — придумывать живые вечера, воркшопы и проекты с практической пользой.',
@@ -1221,7 +1784,6 @@
     });
   }
 
-  // === ОТПРАВКА ФОРМЫ В TELEGRAM ===
   const leadForm = document.getElementById('leadForm');
   const formMsg = document.getElementById('formMsg');
   const submitBtn = document.getElementById('submitBtn');
@@ -1243,7 +1805,7 @@
       const role = document.getElementById('role').value;
       const consent = document.getElementById('consent').checked;
 
-            if (!name) return showFormError('Укажите, пожалуйста, имя.');
+      if (!name) return showFormError('Укажите, пожалуйста, имя.');
       if (!contact) return showFormError('Укажите телефон или Telegram.');
 
       const isTelegram = /^@[a-zA-Z0-9_]{5,32}$/.test(contact);
@@ -1254,11 +1816,12 @@
         return showFormError('Укажите корректный телефон (от 10 цифр) или Telegram (@username).');
       }
 
+      if (!role) return showFormError('Выберите роль или формат участия.');
+
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return showFormError('Проверьте корректность Email.');
       }
       if (!consent) return showFormError('Нужно согласие на обработку персональных данных.');
-            if (!role) return showFormError('Выберите роль или формат участия.');
 
       formMsg.classList.add('hidden');
       submitBtn.disabled = true;
@@ -1269,7 +1832,7 @@
       const ref = getRef();
 
       const lines = [
-        '🔥 <b>Новая заявка BAR MNG (v0.6)</b>',
+        '🔥 <b>Новая заявка BAR MNG (v0.7)</b>',
         `👤 Имя: ${escapeHtml(name)}`,
         `📞 Контакт: ${escapeHtml(contact)}`,
         email ? `📧 Email: ${escapeHtml(email)}` : null,
@@ -1299,7 +1862,7 @@
     });
   }
 
-    if (resetForm) {
+  if (resetForm) {
     resetForm.addEventListener('click', () => {
       leadForm.reset();
       lastTestRole = '';
@@ -1310,7 +1873,6 @@
     });
   }
 
-  // === МОДАЛКА PWA ===
   const installModal = document.getElementById('installModal');
   const openInstall = document.getElementById('openInstall');
   const closeInstall = document.getElementById('closeInstall');
@@ -1330,7 +1892,6 @@
     });
   }
 
-  // === MANIFEST ЧЕРЕЗ BLOB URL ===
   try {
     const manifest = {
       name: 'BAR MNG — Бирюзовая Академия России',
@@ -1347,7 +1908,6 @@
     document.head.appendChild(link);
   } catch (_) {}
 
-  // === БЕЗОПАСНЫЙ ЗАДЕЛ ПОД SERVICE WORKER ===
   if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     try {
       const swCode = 'self.addEventListener("fetch", () => {});';
