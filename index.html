@@ -1599,8 +1599,6 @@
 
 <script>
 (() => {
-  const BOT_TOKEN = '9201778548:AAE1YosSddKuZiEsNWfmwEOdnbuJhfxbiBA';
-  const CHAT_ID = '9186580930';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const params = new URLSearchParams(window.location.search);
@@ -1827,30 +1825,15 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправляем...';
 
-      const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const now = new Date().toLocaleString('ru-RU');
-      const ref = getRef();
-
-      const lines = [
-        '🔥 <b>Новая заявка BAR MNG (v0.7)</b>',
-        `👤 Имя: ${escapeHtml(name)}`,
-        `📞 Контакт: ${escapeHtml(contact)}`,
-        email ? `📧 Email: ${escapeHtml(email)}` : null,
-        city ? `🏙 Город: ${escapeHtml(city)}` : null,
-        role ? `🎭 Роль / формат: ${escapeHtml(role)}` : null,
-        lastTestRole ? `🧪 Тест БОРЩ: ${escapeHtml(lastTestRole)}` : null,
-        ref ? `🔗 Ref-код: ${escapeHtml(ref)}` : null,
-        '✅ Согласие ПД: получено',
-        `⏰ Дата-время: ${now}`
-      ].filter(Boolean).join('\n');
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        const res = await fetch('/api/lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: CHAT_ID, text: lines, parse_mode: 'HTML' })
+          body: JSON.stringify({ name, contact, email, city, role, consent, test_role: lastTestRole, ref })
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
         leadForm.classList.add('hidden');
         successBox.classList.remove('hidden');
       } catch (err) {
