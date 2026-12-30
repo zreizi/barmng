@@ -104,12 +104,32 @@ def aiohttp_timeout():
 
 
 # --- handlers ---------------------------------------------------------------
+# Отдавать только файлы сайта. НИКОГДА не add_static("/", BASE_DIR):
+# иначе наружу уходят config.py с токеном, server.log и .git.
+STATIC_DIRS = {".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif", ".ico", ".css", ".js", ".woff", ".woff2", ".webmanifest", ".json"}
+STATIC_PREFIX = ("logo-", "book.", "bar.", "city.", "eagle.", "founder.", "alero.", "manifest", "sw.", "icon", "favicon")
+
+
+async def static_file(request: web.Request) -> web.FileResponse:
+    name = request.match_info["name"]
+    p = (BASE_DIR / name).resolve()
+    if (
+        p.parent != BASE_DIR.resolve()
+        or p.suffix.lower() not in STATIC_DIRS
+        or not name.startswith(STATIC_PREFIX)
+        or not p.is_file()
+    ):
+        raise web.HTTPNotFound()
+    return web.FileResponse(p, headers={"Cache-Control": "public, max-age=86400"})
+
+
 async def index(request: web.Request) -> web.FileResponse:
     return web.FileResponse(BASE_DIR / "index.html")
 
 
 async def api_lead(request: web.Request) -> web.Response:
-    ip = request.remote or "?"
+    # За nginx реальный IP в X-Forwarded-For
+    ip = (request.headers.get("X-Forwarded-For", "").split(",")[0].strip() or request.remote or "?")
     if not allowed(ip):
         return web.json_response({"ok": False, "error": "Слишком много попыток. Попробуйте через минуту."}, status=429)
 
@@ -155,7 +175,7 @@ def main() -> None:
     app = web.Application()
     app.router.add_get("/", index)
     app.router.add_get("/index.html", index)
-    app.router.add_static("/", BASE_DIR, show_index=False)
+    app.router.add_get("/{name}", static_file)
     app.router.add_post("/api/lead", api_lead)
     app.router.add_get("/api/health", api_health)
 
