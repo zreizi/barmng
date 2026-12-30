@@ -47,8 +47,9 @@ GitHub: `zreizi/barmng` (доступ через `gh`).
 
 ## Запуск / перезапуск
 1. Остановить старый процесс `py server.py` (pid показывает `py tools\check_all.py`).
-2. `Start-Process powershell -WorkingDirectory "P:\Bots\barmng" -ArgumentList '-NoExit','-Command','py server.py'`
+2. `Start-Process powershell -WorkingDirectory "I:\pogrammirowanie\Bots\barmng" -ArgumentList '-NoExit','-Command','py server.py'`
 3. Проверка: `http://127.0.0.1:8080/api/health` → `{"ok": true}`; `/config.py` → 404; страница открывается, форма отправляется.
+   Снаружи VPN проверять через `curl.exe` (например `curl.exe -s -m 6 -w " %{http_code}" http://127.0.0.1:8080/api/health`): `Invoke-WebRequest` и Python `urllib` без обхода прокси ходят через системный прокси Hiddify и получают обрыв соединения — это ложный «сайт не отвечает».
 4. После правок: `git add -A && git commit -m "..." && git push` (внутри `barmng/`).
 
 ## Нельзя ломать

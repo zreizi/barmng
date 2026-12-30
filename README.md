@@ -1,6 +1,6 @@
 # BAR MNG — сайт-лендинг + приём заявок
 
-Проект `barmng` из `P:\Bots`. Одностраничный лендинг (`index.html`) и маленький сервер на Python,
+Проект `barmng` из `I:\pogrammirowanie\Bots`. Одностраничный лендинг (`index.html`) и маленький сервер на Python,
 который раздаёт сайт и пересылает заявки в Telegram через единого админ-бота.
 
 ## Структура
@@ -19,7 +19,7 @@
 ## Запуск
 
 ```bat
-cd P:\Bots\barmng
+cd I:\pogrammirowanie\Bots\barmng
 py server.py            :: http://127.0.0.1:8080
 py server.py --port 80  :: на другом порту
 ```
