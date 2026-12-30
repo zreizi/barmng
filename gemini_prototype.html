@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAR MNG — Бирюзовая Академия России | Прототип</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            graphite: {
+              950: '#0A0E10',
+              900: '#0F1417',
+              800: '#161E22',
+              700: '#1F2A30',
+            },
+            turquoise: {
+              neon: '#00E5FF',
+              light: '#17A29E',
+              deep: '#0E7C7B',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E8C95A',
+              dark: '#A88720',
+            },
+            ivory: '#F5F2EB',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0F1417;
+      color: #F5F2EB;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(0, 229, 255, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 20%, rgba(14, 124, 123, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(212, 175, 55, 0.08) 0%, transparent 36%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Тонкий сетчатый паттерн фона */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(245, 242, 235, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 242, 235, 0.03) 1px, transparent 1px);
+    }
+
+    /* Стеклянные карточки (glassmorphism) */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(22, 30, 34, 0.88), rgba(14, 124, 123, 0.08));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 242, 235, 0.1);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 229, 255, 0.45);
+      box-shadow: 0 12px 40px rgba(0, 229, 255, 0.1);
+    }
+
+    /* Неоновое свечение для бейджа/эмблемы */
+    .neon-glow {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.22), inset 0 0 18px rgba(0, 229, 255, 0.08);
+    }
+
+    .gold-glow { box-shadow: 0 10px 30px rgba(212, 175, 55, 0.26); }
+    .gold-glow:hover { box-shadow: 0 14px 36px rgba(212, 175, 55, 0.38); }
+
+    /* Анимация пульсации узлов на SVG-карте */
+    @keyframes pulse-node {
+      0%, 100% { r: 5; opacity: 1; }
+      50% { r: 7.5; opacity: 0.7; }
+    }
+    .map-node-pulse { animation: pulse-node 2.8s infinite ease-in-out; }
+    .map-node-pulse-delay { animation: pulse-node 3.4s infinite ease-in-out 1s; }
+
+    /* Плавное появление */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeInUp 0.4s ease forwards; }
+
+    /* Активная роль */
+    .role-tab-active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(14, 124, 123, 0.32));
+      border-color: #00E5FF !important;
+      color: #F5F2EB !important;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
+    }
+
+    /* Кастомный скроллбар */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0F1417; }
+    ::-webkit-scrollbar-thumb { background: #1F2A30; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0E7C7B; }
+  </style>
+</head>
+
+<body class="bg-grid antialiased selection:bg-turquoise-neon/30 selection:text-ivory">
+
+  <!-- 1. STICKY HEADER -->
+  <header class="sticky top-0 z-50 border-b border-ivory/10 bg-graphite-900/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#" class="group flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-turquoise-neon/50 bg-graphite-950 neon-glow transition group-hover:scale-105">
+          <svg class="h-6 w-6 text-turquoise-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-lg font-extrabold tracking-wider text-ivory sm:text-xl">
+            BAR <span class="text-gold">MNG</span>
+          </div>
+          <div class="text-[11px] font-medium tracking-wide text-turquoise-neon/90 sm:text-xs">
+            Бирюзовая Академия России
+          </div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-ivory/80 md:flex">
+        <a href="#borsch" class="transition hover:text-gold">Метод БОРЩ</a>
+        <a href="#roles" class="transition hover:text-gold">Роли</a>
+        <a href="#contrast" class="transition hover:text-gold">Мы НЕ / Мы</a>
+        <a href="#contacts" class="transition hover:text-gold">О проекте</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#borsch" class="rounded-full border border-gold bg-gold/10 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold hover:text-graphite-950 sm:px-5 sm:py-2.5 sm:text-sm">
+          Пройти диагностику
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section class="relative px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+        <div class="lg:col-span-7">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-gold sm:text-xs">
+            <span class="h-2 w-2 rounded-full bg-turquoise-neon animate-pulse"></span>
+            Экосистема эволюционного управления • barmng.ru
+          </div>
+
+          <h1 class="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-ivory sm:text-5xl lg:text-[3.4rem]">
+            Растите бизнес
+            <span class="bg-gradient-to-r from-turquoise-neon to-turquoise-light bg-clip-text text-transparent">
+              без рекламных бюджетов
+            </span>
+            и жёсткого контроля
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-ivory/80 sm:text-lg">
+            Прикладная академия и рабочая среда для предпринимателей — без формата живого бара.
+            Переводим принципы <em class="text-ivory">«Открывая организации будущего»</em> в конкретные инструменты:
+            <strong class="font-semibold text-ivory">самоуправление, кросс-маркетинг и щедрость</strong>
+            вместо выгорания и лишних расходов.
+          </p>
+
+          <ul class="mt-7 space-y-3.5 text-sm text-ivory/85 sm:text-base">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-turquoise-neon/60 bg-turquoise-deep/30 text-xs font-bold text-gold">✓</span>
+              <span><strong class="text-ivory">Маркетинг без бюджета</strong> — обмен клиентами и партнёрские механики вместо слива денег в рекламу.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-turquoise-neon/60 bg-turquoise-deep/30 text-xs font-bold text-gold">✓</span>
+              <span><strong class="text-ivory">Формула БОРЩ</strong> — <em>Будущее, Основа России — Щедрость</em>: диагностика точек роста за 2 минуты.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-turquoise-neon/60 bg-turquoise-deep/30 text-xs font-bold text-gold">✓</span>
+              <span><strong class="text-ivory">Понятные русские роли</strong> — без англицизмов: Завсегдатай, Затейник, Хлебосол, Соратник, Сомелье смыслов, Городовой.</span>
+            </li>
+          </ul>
+
+          <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a href="#borsch" class="gold-glow inline-flex items-center justify-center rounded-xl bg-gold px-7 py-4 text-center text-sm font-bold text-graphite-950 transition hover:-translate-y-0.5 hover:bg-gold-light sm:text-base">
+              Пройти диагностику по методу БОРЩ
+            </a>
+            <a href="#pillars" class="inline-flex items-center justify-center rounded-xl border border-ivory/15 bg-graphite-800/60 px-6 py-4 text-center text-sm font-medium text-ivory transition hover:border-turquoise-neon/60 hover:text-turquoise-neon sm:text-base">
+              Смотреть, как это работает ↓
+            </a>
+          </div>
+          <p class="mt-3 text-xs text-ivory/50 sm:text-left text-center">
+            Бесплатно • Без спама • Сразу увидите свои точки роста
+          </p>
+        </div>
+
+        <div id="pillars" class="lg:col-span-5">
+          <div class="glass-card relative overflow-hidden rounded-3xl border border-gold/30 p-5 shadow-2xl sm:p-6">
+            <div class="mb-5 flex items-center justify-between gap-4 border-b border-ivory/10 pb-4">
+              <div class="flex items-center gap-3.5">
+                <div class="neon-glow flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-turquoise-neon/60 bg-graphite-950">
+                  <svg class="h-8 w-8 text-turquoise-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 21h8"/>
+                    <path d="M12 15v6"/>
+                    <path d="M17 3l1 7c0 3.31-2.69 5-6 5s-6-1.69-6-5l1-7h10z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-widest text-turquoise-neon">
+                    Культурный код проекта
+                  </div>
+                  <div class="font-display text-lg font-extrabold italic text-ivory">
+                    «Мама не горюй»
+                  </div>
+                  <div class="text-xs text-ivory/60">
+                    Живые смыслы • Энергия команды
+                  </div>
+                </div>
+              </div>
+              <span class="rounded-full border border-turquoise-neon/40 bg-turquoise-neon/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-turquoise-neon">
+                LIVE HUB
+              </span>
+            </div>
+
+            <div class="relative mb-5 overflow-hidden rounded-2xl border border-turquoise-light/30 bg-graphite-950/90 p-3">
+              <div class="mb-2 flex items-center justify-between px-1 text-[11px] font-medium text-ivory/70">
+                <span>Карта связей экосистемы</span>
+                <span class="text-gold">500 семейных брендов</span>
+              </div>
+              <svg viewBox="0 0 360 165" class="h-auto w-full" aria-label="Карта узлов BAR MNG">
+                <defs>
+                  <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.2" />
+                    <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.7" />
+                  </linearGradient>
+                </defs>
+                <path d="M55 95 Q120 45 180 78 T305 55" fill="none" stroke="url(#lineGrad)" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <path d="M55 95 Q130 135 180 78" fill="none" stroke="#0E7C7B" stroke-width="1.4" opacity="0.8"/>
+                <path d="M180 78 Q245 125 295 122" fill="none" stroke="#17A29E" stroke-width="1.4" opacity="0.8"/>
+                <path d="M180 78 L180 28" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="0.7"/>
+
+                <circle cx="180" cy="78" r="14" fill="rgba(0,229,255,0.14)" stroke="#00E5FF" stroke-width="1.2"/>
+                <circle cx="180" cy="78" r="5" fill="#00E5FF" class="map-node-pulse"/>
+                <text x="180" y="106" text-anchor="middle" fill="#F5F2EB" font-size="11" font-weight="700">Липецк • Ядро</text>
+
+                <circle cx="55" cy="95" r="5" fill="#D4AF37" class="map-node-pulse-delay"/>
+                <text x="55" y="116" text-anchor="middle" fill="#F5F2EB" font-size="10" opacity="0.85">Роград</text>
+
+                <circle cx="180" cy="28" r="4.5" fill="#17A29E"/>
+                <text x="180" y="16" text-anchor="middle" fill="#D4AF37" font-size="9.5" font-weight="600">500 семейных брендов</text>
+
+                <circle cx="305" cy="55" r="5" fill="#00E5FF" class="map-node-pulse-delay"/>
+                <text x="305" y="42" text-anchor="middle" fill="#F5F2EB" font-size="10" opacity="0.85">Городовые</text>
+
+                <circle cx="295" cy="122" r="4.5" fill="#D4AF37"/>
+                <text x="295" y="142" text-anchor="middle" fill="#F5F2EB" font-size="9.5" opacity="0.8">Кросс-маркетинг</text>
+              </svg>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-start gap-3.5 rounded-xl border border-ivory/10 bg-graphite-900/60 p-3">
+                <span class="font-display text-lg font-extrabold text-gold">01</span>
+                <div>
+                  <h3 class="text-sm font-bold text-ivory">Эволюционная цель</h3>
+                  <p class="text-xs text-ivory/70">Бизнес, который усиливает людей и регион через партнёрство и щедрость.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 rounded-xl border border-ivory/10 bg-graphite-900/60 p-3">
+                <span class="font-display text-lg font-extrabold text-gold">02</span>
+                <div>
+                  <h3 class="text-sm font-bold text-ivory">Самоуправление</h3>
+                  <p class="text-xs text-ivory/70">Меньше бюрократии и микроконтроля — больше ясной ответственности.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 rounded-xl border border-ivory/10 bg-graphite-900/60 p-3">
+                <span class="font-display text-lg font-extrabold text-gold">03</span>
+                <div>
+                  <h3 class="text-sm font-bold text-ivory">Целостность</h3>
+                  <p class="text-xs text-ivory/70">Честные связи, живые разборы и опора на доверие вместо «успешного успеха».</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE QUIZ -->
+    <section id="borsch" class="border-t border-ivory/10 bg-graphite-950/60 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mx-auto max-w-4xl">
+        <div class="mb-10 text-center">
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-turquoise-neon/40 bg-turquoise-neon/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-turquoise-neon">
+            Интерактивная диагностика
+          </div>
+          <h2 class="font-display text-2xl font-extrabold text-ivory sm:text-4xl">
+            Метод <span class="text-gold">БОРЩ</span>: узнайте свои точки роста
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-ivory/75 sm:text-base">
+            <strong>Б</strong>удущее, <strong>О</strong>снова <strong>Р</strong>оссии — <strong>Щ</strong>едрость.
+            Ответьте на 3 коротких вопроса и получите персональный вектор перехода к бирюзовому управлению.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl border border-gold/25 p-6 sm:p-10">
+          <div class="mb-6 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ivory/60">
+            <span id="quiz-step-label">Вопрос 1 из 3</span>
+            <span id="quiz-percent" class="text-turquoise-neon">33%</span>
+          </div>
+          <div class="mb-8 h-2 w-full overflow-hidden rounded-full bg-graphite-950">
+            <div id="quiz-progress" class="h-full w-1/3 rounded-full bg-gradient-to-r from-turquoise-deep via-turquoise-neon to-gold transition-all duration-500"></div>
+          </div>
+
+          <div id="quiz-body" class="animate-fade"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE ROLES -->
+    <section id="roles" class="border-t border-ivory/10 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-10 text-center">
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold">
+            Без англицизмов и пафоса
+          </div>
+          <h2 class="font-display text-2xl font-extrabold text-ivory sm:text-4xl">
+            Понятные русские роли в экосистеме
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-ivory/75 sm:text-base">
+            Вместо «амбассадоров», «резидентов» и «креаторов» — живые, понятные каждому смыслы и зона ответственности.
+            Нажмите на роль, чтобы увидеть её миссию и вклад.
+          </p>
+        </div>
+
+        <div id="role-tabs" class="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+
+        <div id="role-detail" class="glass-card animate-fade rounded-3xl border border-turquoise-neon/35 p-6 sm:p-8 lg:p-10"></div>
+      </div>
+    </section>
+
+    <!-- 5. CONTRAST -->
+    <section id="contrast" class="border-t border-ivory/10 bg-graphite-950/60 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-10 text-center">
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-turquoise-light/40 bg-turquoise-deep/20 px-4 py-1 text-xs font-bold uppercase tracking-widest text-turquoise-neon">
+            Позиционирование по Игорю Манну
+          </div>
+          <h2 class="font-display text-2xl font-extrabold text-ivory sm:text-4xl">
+            Спартанский подход: максимум результата минимумом усилий
+          </h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="rounded-3xl border border-ivory/10 bg-graphite-900/70 p-6 sm:p-8">
+            <div class="mb-5 flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-ivory/10 text-lg font-bold text-ivory/60">✕</span>
+              <h3 class="font-display text-xl font-bold text-ivory/80">Мы НЕ…</h3>
+            </div>
+            <ul class="space-y-4 text-sm text-ivory/70 sm:text-base">
+              <li class="flex items-start gap-3"><span class="mt-1 text-ivory/40">—</span><span>Не живой бар и не шумная тусовка ради самого процесса.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-ivory/40">—</span><span>Не закрытый бизнес-клуб с завышенными чеками и пустым смол-током.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-ivory/40">—</span><span>Не теоретический университет со скучными лекциями и «водой».</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-ivory/40">—</span><span>Не инфобизнес с обещаниями «успешного успеха» за три дня.</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-card rounded-3xl border border-gold/40 p-6 sm:p-8">
+            <div class="mb-5 flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gold text-lg font-bold text-graphite-950">✓</span>
+              <h3 class="font-display text-xl font-bold text-ivory">Мы — BAR MNG</h3>
+            </div>
+            <ul class="space-y-4 text-sm text-ivory/90 sm:text-base">
+              <li class="flex items-start gap-3"><span class="mt-1 text-turquoise-neon">●</span><span><strong>Прикладная экосистема</strong>, где идеи Фредерика Лалу превращаются в рабочие регламенты и рост выручки.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-turquoise-neon">●</span><span><strong>Маркетинг без бюджета</strong>: кросс-маркетинг, рекомендации и обмен клиентами между партнёрами.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-turquoise-neon">●</span><span><strong>Ясные русские роли</strong> и культура щедрости (БОРЩ) вместо бюрократии и микроконтроля.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-turquoise-neon">●</span><span><strong>Масштабируемая среда</strong>, запускаемая в регионах через роль Городового.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer id="contacts" class="border-t border-gold/20 bg-graphite-950 px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <div class="font-display text-xl font-extrabold tracking-wider text-ivory">
+            BAR <span class="text-gold">MNG</span>
+          </div>
+          <p class="mt-1 text-sm text-turquoise-neon/90">Бирюзовая Академия России • barmng.ru</p>
+          <p class="mt-2 text-sm text-ivory/65">Александр Рощупкин • Липецк и регионы России</p>
+        </div>
+
+        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://t.me/+79601554040" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-full border border-turquoise-neon/50 bg-turquoise-deep/25 px-5 py-2.5 text-sm font-semibold text-ivory transition hover:bg-turquoise-neon hover:text-graphite-950">
+              Telegram
+            </a>
+            <a href="https://max.ru" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-full border border-turquoise-light/50 bg-graphite-800 px-5 py-2.5 text-sm font-semibold text-ivory transition hover:border-gold hover:text-gold">
+              Max
+            </a>
+          </div>
+          <a href="tel:+79601554040" class="font-display text-lg font-bold tracking-wide text-gold transition hover:text-gold-light">
+            +7 (960) 155-40-40
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-ivory/10 pt-6 text-xs text-ivory/50 sm:flex-row">
+        <span>© 2026 BAR MNG — Бирюзовая Академия России</span>
+        <span>Сделано по принципу: минимум усилий — максимум смысла</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // ---------- 1. КВИЗ: МЕТОД БОРЩ ----------
+    const quizData = [
+      {
+        question: 'Как сейчас принимаются ключевые решения в вашем бизнесе?',
+        options: [
+          { text: 'Почти всё держится на мне — приходится контролировать каждый шаг', score: 1 },
+          { text: 'Есть руководители отделов, но спорные вопросы всё равно возвращаются ко мне', score: 2 },
+          { text: 'Команда сама принимает решения в рамках понятных ролей и целей', score: 3 },
+        ]
+      },
+      {
+        question: 'Как вы чаще всего привлекаете новых клиентов?',
+        options: [
+          { text: 'В основном платная реклама — бюджет постоянно растёт', score: 1 },
+          { text: 'Микс рекламы и сарафанного радио, но без чёткой системы', score: 2 },
+          { text: 'Активно используем кросс-маркетинг, рекомендации и партнёрства без бюджета', score: 3 },
+        ]
+      },
+      {
+        question: 'Насколько команда вовлечена в развитие компании и общую цель?',
+        options: [
+          { text: 'Люди просто отрабатывают свои часы и ждут зарплату', score: 1 },
+          { text: 'Есть ядро энтузиастов, но большинство работает «от задачи до задачи»', score: 2 },
+          { text: 'Команда разделяет смыслы и предлагает улучшения сама', score: 3 },
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let totalScore = 0;
+
+    const quizBody = document.getElementById('quiz-body');
+    const quizStepLabel = document.getElementById('quiz-step-label');
+    const quizPercent = document.getElementById('quiz-percent');
+    const quizProgress = document.getElementById('quiz-progress');
+
+    function renderQuizStep() {
+      const q = quizData[currentStep];
+      const pct = Math.round(((currentStep + 1) / quizData.length) * 100);
+      quizStepLabel.textContent = `Вопрос ${currentStep + 1} из ${quizData.length}`;
+      quizPercent.textContent = `${pct}%`;
+      quizProgress.style.width = `${pct}%`;
+
+      quizBody.classList.remove('animate-fade');
+      void quizBody.offsetWidth;
+      quizBody.classList.add('animate-fade');
+
+      quizBody.innerHTML = `
+        <h3 class="font-display mb-6 text-xl font-bold text-ivory sm:text-2xl">${q.question}</h3>
+        <div class="space-y-3">
+          ${q.options.map((opt, idx) => `
+            <button onclick="selectAnswer(${opt.score})"
+              class="flex w-full items-center justify-between gap-4 rounded-2xl border border-ivory/15 bg-graphite-900/75 px-5 py-4 text-left text-sm text-ivory/90 transition hover:border-turquoise-neon hover:bg-turquoise-deep/20 sm:text-base">
+              <span>${opt.text}</span>
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ivory/20 text-xs font-bold text-gold">${idx + 1}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectAnswer(score) {
+      totalScore += score;
+      if (currentStep < quizData.length - 1) {
+        currentStep++;
+        renderQuizStep();
+      } else {
+        renderQuizResult();
+      }
+    }
+
+    function renderQuizResult() {
+      quizStepLabel.textContent = 'Диагностика завершена';
+      quizPercent.textContent = '100%';
+      quizProgress.style.width = '100%';
+
+      let levelTitle = '';
+      let levelBadge = '';
+      let advice = '';
+
+      if (totalScore <= 4) {
+        levelBadge = 'Уровень: Точка выхода из операционки';
+        levelTitle = 'Пора снимать ручной контроль и экономить бюджет';
+        advice = 'Сейчас бизнес слишком сильно завязан на вас лично и платный трафик. Первым шагом внедрите 2–3 понятные русские роли (например, Затейник и Хлебосол) и соберите первую связку кросс-маркетинга без вложений.';
+      } else if (totalScore <= 7) {
+        levelBadge = 'Уровень: Переход к самоуправлению';
+        levelTitle = 'Фундамент есть — пора усиливать систему';
+        advice = 'У вас уже есть ядро и живые рекомендации. Следующий шаг по методу БОРЩ — описать эволюционную цель, перевести регулярные задачи в формат открытых ролей и запустить партнёрский обмен клиентами.';
+      } else {
+        levelBadge = 'Уровень: Бирюзовая зрелость';
+        levelTitle = 'Вы готовы масштабировать экосистему';
+        advice = 'Ваш бизнес уже работает на принципах доверия и щедрости. В BAR MNG вам подойдёт роль Соратника или Городового — чтобы запускать сильные сообщества в своём регионе и расти вместе с 500 семейными брендами.';
+      }
+
+      quizBody.classList.remove('animate-fade');
+      void quizBody.offsetWidth;
+      quizBody.classList.add('animate-fade');
+
+      quizBody.innerHTML = `
+        <div class="rounded-2xl border border-gold/40 bg-gradient-to-br from-graphite-900 to-turquoise-deep/20 p-6 sm:p-8">
+          <div class="mb-3 inline-block rounded-full border border-turquoise-neon/50 bg-turquoise-neon/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-turquoise-neon">
+            ${levelBadge}
+          </div>
+          <h3 class="font-display text-2xl font-extrabold text-ivory sm:text-3xl">${levelTitle}</h3>
+          <p class="mt-4 text-sm leading-relaxed text-ivory/85 sm:text-base">${advice}</p>
+
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="https://t.me/+79601554040" target="_blank" rel="noopener"
+               class="gold-glow inline-flex items-center justify-center rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-graphite-950 transition hover:bg-gold-light">
+              Обсудить результат в Telegram
+            </a>
+            <a href="https://max.ru" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center rounded-xl border border-turquoise-neon/50 bg-graphite-900/80 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:bg-turquoise-deep/30">
+              Написать в Max
+            </a>
+            <button onclick="restartQuiz()" class="text-sm font-medium text-ivory/60 underline-offset-4 transition hover:text-gold hover:underline sm:ml-auto">
+              Пройти заново
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function restartQuiz() {
+      currentStep = 0;
+      totalScore = 0;
+      renderQuizStep();
+    }
+
+    // ---------- 2. ИНТЕРАКТИВНЫЕ РУССКИЕ РОЛИ ----------
+    const rolesData = [
+      { id: 'zavsegdatai', title: 'Завсегдатай', level: 'Уровень 1 • Вход в среду',
+        mission: 'Постоянный участник, который впитывает культуру БОРЩ, тестирует инструменты на своём бизнесе и делится честной обратной связью.',
+        contribution: 'Участие в разборах, обмен опытом и поддержка доверительной атмосферы.', icon: '☕' },
+      { id: 'zateinik', title: 'Затейник', level: 'Уровень 2 • Драйвер активности',
+        mission: 'Инициатор встреч, практикумов и 48-дневных марафонов. Превращает хорошие идеи в конкретные события и движение.',
+        contribution: 'Запуск форматов, вовлечение участников и поддержание ритма.', icon: '⚡' },
+      { id: 'hlebosol', title: 'Хлебосол', level: 'Уровень 2 • Хранитель щедрости',
+        mission: 'Отвечает за культуру гостеприимства и кросс-маркетинг: соединяет людей так, чтобы каждый получал пользу без рекламного бюджета.',
+        contribution: 'Рекомендации, партнёрские связки и знакомства по запросу.', icon: '🤝' },
+      { id: 'soratnik', title: 'Соратник', level: 'Уровень 3 • Наставник и опора',
+        mission: 'Предприниматель-практик, который помогает другим переходить от микроконтроля к самоуправлению и целостности.',
+        contribution: 'Наставничество, разбор управленческих кейсов и передача опыта.', icon: '🛡️' },
+      { id: 'somelie', title: 'Сомелье смыслов', level: 'Уровень 3 • Архитектор знаний',
+        mission: 'Отбирает лучшие бизнес-книги, принципы и методики управления, переводя их на простой русский язык без «воды».',
+        contribution: 'Книжные разборы, смысловые карты и методология БОРЩ.', icon: '📚' },
+      { id: 'gorodovoi', title: 'Городовой', level: 'Уровень 4 • Лидер региона',
+        mission: 'Запускает и развивает локальное сообщество BAR MNG в своём городе на базе готовой методологии и ценностей.',
+        contribution: 'Масштабирование экосистемы, связь городов и 500 семейных брендов.', icon: '🏛️' }
+    ];
+
+    let activeRoleId = rolesData[0].id;
+    const roleTabsContainer = document.getElementById('role-tabs');
+    const roleDetailContainer = document.getElementById('role-detail');
+
+    function renderRoles() {
+      roleTabsContainer.innerHTML = rolesData.map(role => `
+        <button onclick="selectRole('${role.id}')"
+          class="flex items-center justify-center gap-2 rounded-2xl border px-3 py-3.5 text-sm font-semibold transition ${
+            role.id === activeRoleId
+              ? 'role-tab-active'
+              : 'border-ivory/15 bg-graphite-800/70 text-ivory/75 hover:border-turquoise-light/60 hover:text-ivory'
+          }">
+          <span>${role.icon}</span>
+          <span>${role.title}</span>
+        </button>
+      `).join('');
+
+      const active = rolesData.find(r => r.id === activeRoleId);
+      roleDetailContainer.classList.remove('animate-fade');
+      void roleDetailContainer.offsetWidth;
+      roleDetailContainer.classList.add('animate-fade');
+
+      roleDetailContainer.innerHTML = `
+        <div class="grid items-center gap-6 md:grid-cols-12">
+          <div class="md:col-span-8">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-gold">
+              ${active.level}
+            </div>
+            <h3 class="font-display text-2xl font-extrabold text-ivory sm:text-3xl">
+              ${active.icon} ${active.title}
+            </h3>
+            <p class="mt-4 text-base leading-relaxed text-ivory/85">
+              ${active.mission}
+            </p>
+          </div>
+          <div class="rounded-2xl border border-turquoise-neon/30 bg-graphite-950/75 p-5 md:col-span-4">
+            <div class="mb-1.5 text-xs font-bold uppercase tracking-wider text-turquoise-neon">
+              Ключевой вклад
+            </div>
+            <p class="text-sm leading-relaxed text-ivory/80">
+              ${active.contribution}
+            </p>
+            <a href="#borsch" class="mt-4 inline-flex items-center text-xs font-bold text-gold transition hover:text-gold-light">
+              Узнать свою роль через БОРЩ →
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectRole(id) {
+      activeRoleId = id;
+      renderRoles();
+    }
+
+    renderQuizStep();
+    renderRoles();
+  </script>
+</body>
+</html>
