@@ -2,7 +2,7 @@
 
 PROJECT_NAME = "BAR MNG (сайт-лендинг)"
 
-# Единый админ-бот (правило 5 .clinerules): токен хранится ТОЛЬКО здесь, не в index.html
+# Бот заявок BAR MNG (@barmng_leads_bot): токен хранится ТОЛЬКО здесь, не в index.html
 ADMIN_BOT_TOKEN = "ВСТАВЬТЕ_ПОЛНЫЙ_ТОКЕН_АДМИН_БОТА"
 ADMIN_ID = 9186580930
 
